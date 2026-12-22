@@ -84,16 +84,7 @@ Use `--profile desktop` for the desktop app. The plugin manager / agent equivale
 plugin_manager install_bundle target="github:lulaalu/dsh-session-tree"
 ```
 
-### Option B: from the plugin store (self-hosted market index)
-
-The store only lists plugins from configured market index sources. Add this project's index and it becomes searchable there:
-
-1. **Settings → Plugins → Discover → Index sources**, add `https://cdn.jsdelivr.net/gh/lulaalu/dsh-session-tree@main/market/index.json`
-2. Search for "Session Tree" on the Discover page and install it.
-
-The index is maintained by this project itself (market index format 1) and pins a fixed commit of this repository.
-
-### Option C: npm
+### Option B: npm
 
 ```powershell
 dsh plugin --profile web add @lulaalu/dsh-session-tree
@@ -101,7 +92,7 @@ dsh plugin --profile web add @lulaalu/dsh-session-tree
 
 The package name is scoped as `@lulaalu/dsh-session-tree` and published to npm; installing from GitHub works too.
 
-### Option D: local checkout (development)
+### Option C: local checkout (development)
 
 ```powershell
 dsh plugin --profile web add D:\path\to\dsh-session-tree
@@ -109,7 +100,7 @@ dsh plugin --profile web add D:\path\to\dsh-session-tree
 
 This is a pnpm `link:` install: files are not copied, the profile only records a directory link. After editing, let the Host re-read the bundle (disable and re-enable the plugin row) and refresh the page.
 
-### Option E: tarball
+### Option D: tarball
 
 ```powershell
 pnpm pack
@@ -186,7 +177,6 @@ Local iteration loop: edit, disable and re-enable the `include:session-tree` plu
 ├── client.js           # entire Web client UI (plain JS, no build)
 ├── locale/             # display metadata (en/zh)
 ├── icon.svg
-├── market/index.json   # self-hosted plugin market index (format 1, pins a commit)
 ├── docs/images/        # README screenshots
 ├── test/               # render smoke test + real-data geometry diagnosis
 └── .github/workflows/  # CI: syntax checks + smoke test
